@@ -1,5 +1,3 @@
-# Welcome to the TensorFlow-Tutorials wiki!
-
 ## 수정 내용정리
 1. xrange error
 - Python 3.x부터 xrange가 range로 변경
