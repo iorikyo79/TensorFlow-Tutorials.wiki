@@ -6,8 +6,12 @@
 ### softmax_cross_entropy_with_logits 관련
 - 변경전 
 cost = tf.reduce_mean(tf.nn.softmax_cross_entropy_with_logits(model, Y))
-- 변경후 
-cost = tf.reduce_mean(tf.losses.softmax_cross_entropy(Y, model))
+- 변경후 (2017.2.22 삭제)
+cost = tf.reduce_mean(tf.losses.softmax_cross_entropy(Y, model)) <- x
+***
+
+- 다시 수정. parameter의 order만 변경해주면 됨.
+cost = tf.reduce_mean(tf.nn.softmax_cross_entropy_with_logits(labels=Y, logits=model))
 
 ### Transpose 사용관련 수정
 - 변경전
@@ -27,3 +31,4 @@ x_data = x_data[0:2]            // 0열부터 1열까지 x_data로 재할당
 x_data = np.transpose(x_data[0:])   // Trnaspose 처리
 
 y_data = np.transpose(y_data[0:])   //
+
